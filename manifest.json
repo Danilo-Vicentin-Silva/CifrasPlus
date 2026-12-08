@@ -1,0 +1,18 @@
+{
+  "name": "Poesia Pra Ela — Cifra & Tab",
+  "short_name": "Cifra Violão",
+  "description": "Cifra interativa estilo Cifra Club com letra, tablatura, desenhos de acordes e rolagem automática",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111318",
+  "theme_color": "#FF6600",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
