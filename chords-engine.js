@@ -30,17 +30,30 @@ window.ChordsEngine = (() => {
     'F#m': { strings: [2, 4, 4, 2, 2, 2],  fingers: [1, 3, 4, 1, 1, 1], baseFret: 1, barre: { fret: 2, from: 0, to: 5, finger: 1 }, sub: 'Fá# menor (tom original)', tip: 'Pestana completa na 2ª casa' },
     'C#m7':{ strings: [-1, 4, 6, 4, 5, 4], fingers: [0, 1, 3, 1, 2, 1], baseFret: 4, barre: { fret: 4, from: 1, to: 5, finger: 1 }, sub: 'Dó# menor c/ 7ª', tip: 'Pestana na 4ª casa a partir da 5ª corda' },
     'C#m7/G#': { strings: [4, 4, 6, 4, 5, 4], fingers: [1, 1, 3, 1, 2, 1], baseFret: 4, barre: { fret: 4, from: 0, to: 5, finger: 1 }, sub: 'Dó# menor c/ 7ª (baixo Sol#)', tip: 'Pestana na 4ª casa incluindo o baixo Sol# na 6ª corda' },
+    // Poesia Acústica #9 (Capo 2ª shapes + real-pitch shapes sem capo)
+    'F#m7': { strings: [2, -1, 2, 2, 2, -1], fingers: [1, 0, 2, 3, 4, 0], baseFret: 1, sub: 'Fá# menor c/ 7ª (forma da Bia)', tip: 'Dedo 1 na 6ª corda (casa 2) + dedos 2, 3 e 4 nas cordas 4ª, 3ª e 2ª (casa 2) — sem precisar de pestana cheia!' },
+    'C#7':  { strings: [-1, 4, 3, 4, 2, -1], fingers: [0, 3, 2, 4, 1, 0], baseFret: 1, sub: 'Dó# maior c/ 7ª', tip: 'Dedo 3 na 5ª (casa 4), dedo 2 na 4ª (casa 3), dedo 4 na 3ª (casa 4) e dedo 1 na 2ª (casa 2)' },
+    'G#m7': { strings: [4, -1, 4, 4, 4, -1], fingers: [1, 0, 2, 3, 4, 0], baseFret: 4, sub: 'Sol# menor c/ 7ª (tom real sem capo)', tip: 'Mesmo formato do F#m7 na 4ª casa (sem capo)' },
+    'D#7':  { strings: [-1, 6, 5, 6, 4, -1], fingers: [0, 3, 2, 4, 1, 0], baseFret: 4, sub: 'Ré# maior c/ 7ª (tom real sem capo)', tip: 'Mesmo formato do C#7 duas casas acima (4ª casa — sem capo)' },
+    // Dominant 7th open chords
+    'B7':  { strings: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4], baseFret: 1, sub: 'Si maior c/ 7ª', tip: 'Baixo na 5ª corda (casa 2) • 2ª corda solta' },
+    'E7':  { strings: [0, 2, 0, 1, 0, 0],  fingers: [0, 2, 0, 1, 0, 0], baseFret: 1, sub: 'Mi maior c/ 7ª', tip: 'Baixo na 6ª corda (E solta)' },
+    'A7':  { strings: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0], baseFret: 1, sub: 'Lá maior c/ 7ª', tip: 'Baixo na 5ª corda (A solta)' },
+    'D7':  { strings: [-1, -1, 0, 2, 1, 2],fingers: [0, 0, 0, 2, 1, 3], baseFret: 1, sub: 'Ré maior c/ 7ª', tip: 'Baixo na 4ª corda (D solta)' },
+    'G7':  { strings: [3, 2, 0, 0, 0, 1],  fingers: [3, 2, 0, 0, 0, 1], baseFret: 1, sub: 'Sol maior c/ 7ª', tip: 'Baixo na 6ª corda (casa 3)' },
+    'C7':  { strings: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0], baseFret: 1, sub: 'Dó maior c/ 7ª', tip: 'Formato de C com dedo 4 na 3ª corda (casa 3)' },
     // Major chords
     'G':   { strings: [3, 2, 0, 0, 3, 3],  fingers: [2, 1, 0, 0, 3, 4], baseFret: 1, sub: 'Sol maior', tip: 'Baixo na 6ª corda (casa 3) • Agudas 4ª-3ª-2ª' },
     'E':   { strings: [0, 2, 2, 1, 0, 0],  fingers: [0, 2, 3, 1, 0, 0], baseFret: 1, sub: 'Mi maior', tip: 'Baixo na 6ª corda (E solta)' },
-    'D':   { strings: [-1, -1, 0, 2, 3, 2],fingers: [0, 0, 0, 1, 3, 2], baseFret: 1, sub: 'Ré maior', tip: 'Baixo na 4ª corda (D solta)' },
+    'D':   { strings: [-1, -1, 0, 2, 3, 2],fingers: [0, 0, 0, 1, 3, 2], baseFret: 1, sub: 'Ré maior', tip: 'Baixo na 4ª corda (D solta) • Agudas 3ª-2ª-1ª' },
     'C':   { strings: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], baseFret: 1, sub: 'Dó maior', tip: 'Baixo na 5ª corda (casa 3)' },
-    'A':   { strings: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0], baseFret: 1, sub: 'Lá maior', tip: 'Baixo na 5ª corda (A solta)' },
+    'A':   { strings: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0], baseFret: 1, sub: 'Lá maior', tip: 'Baixo na 5ª corda (A solta) • Agudas 4ª-3ª-2ª' },
+    'B':   { strings: [-1, 2, 4, 4, 4, 2], fingers: [0, 1, 2, 3, 4, 1], baseFret: 1, barre: { fret: 2, from: 1, to: 5, finger: 1 }, sub: 'Si maior', tip: 'Pestana na 2ª casa a partir da 5ª corda' },
     'F':   { strings: [1, 3, 3, 2, 1, 1],  fingers: [1, 3, 4, 2, 1, 1], baseFret: 1, barre: { fret: 1, from: 0, to: 5, finger: 1 }, sub: 'Fá maior', tip: 'Pestana completa na 1ª casa' },
   };
 
-  function getScaleNames(semitones) {
-    const newKeyPc = (9 + semitones + 120) % 12; // base key is Am (9)
+  function getScaleNames(semitones, baseKeyPc = 9) {
+    const newKeyPc = (baseKeyPc + semitones + 120) % 12;
     return FLAT_MINOR_KEYS.has(newKeyPc) ? FLATS : SHARPS;
   }
 
@@ -50,9 +63,9 @@ window.ChordsEngine = (() => {
     return table[(pc + semitones + 120) % 12];
   }
 
-  function transposeChord(chordName, semitones) {
+  function transposeChord(chordName, semitones, baseKeyPc = 9) {
     if (!semitones) return chordName;
-    const table = getScaleNames(semitones);
+    const table = getScaleNames(semitones, baseKeyPc);
     const parts = chordName.split('/');
     const main = parts[0].match(/^([A-G][#b]?)(.*)$/);
     if (!main) return chordName;
@@ -116,6 +129,31 @@ window.ChordsEngine = (() => {
       };
     }
 
+    if (qual === '7') {
+      if (aFret <= 7) {
+        const f = aFret;
+        return {
+          name: chordName,
+          strings: [-1, f, f + 2, f, f + 2, f],
+          fingers: [0, 1, 3, 1, 4, 1],
+          baseFret: f,
+          barre: { fret: f, from: 1, to: 5, finger: 1 },
+          sub: `${rPt} maior c/ 7ª`,
+          tip: `Pestana na ${f}ª casa (formato de A7)`
+        };
+      }
+      const f = eFret;
+      return {
+        name: chordName,
+        strings: [f, f + 2, f, f + 1, f, f],
+        fingers: [1, 3, 1, 2, 1, 1],
+        baseFret: f,
+        barre: { fret: f, from: 0, to: 5, finger: 1 },
+        sub: `${rPt} maior c/ 7ª`,
+        tip: `Pestana completa na ${f}ª casa (formato de E7)`
+      };
+    }
+
     if (qual === 'm') {
       if (eFret <= 7) {
         const f = eFret;
@@ -167,7 +205,7 @@ window.ChordsEngine = (() => {
   }
 
   // Render crisp Cifra Club–style SVG Guitar Chord Diagram
-  function renderChordSVG(spec, { large = false } = {}) {
+  function renderChordSVG(spec, { large = false, capo = 0 } = {}) {
     const W = large ? 230 : 128;
     const H = large ? 228 : 134;
     const padL = large ? 38 : 22;
@@ -187,9 +225,14 @@ window.ChordsEngine = (() => {
 
     let svg = `<svg viewBox="0 0 ${W} ${H}" class="chord-svg ${large ? 'chord-svg--lg' : ''}" aria-label="Acorde ${spec.name}">`;
 
-    // Nut or top fret
+    // Nut or Capo bar or top fret
     if (baseFret === 1) {
-      svg += `<rect x="${padL - 1.5}" y="${padT - 3}" width="${gw + 3}" height="${large ? 6 : 4.2}" rx="1.5" class="svg-nut"/>`;
+      if (capo > 0) {
+        svg += `<rect x="${padL - 3}" y="${padT - 4}" width="${gw + 6}" height="${large ? 8 : 5.5}" rx="2.5" class="svg-capo"/>`;
+        svg += `<text x="${padL - (large ? 15 : 10)}" y="${padT + 2}" text-anchor="middle" class="svg-capo-lbl" font-size="${large ? 11 : 8}">C${capo}</text>`;
+      } else {
+        svg += `<rect x="${padL - 1.5}" y="${padT - 3}" width="${gw + 3}" height="${large ? 6 : 4.2}" rx="1.5" class="svg-nut"/>`;
+      }
     } else {
       svg += `<line x1="${padL}" y1="${padT}" x2="${padL + gw}" y2="${padT}" class="svg-fret" stroke-width="${large ? 2 : 1.3}"/>`;
       svg += `<text x="${padL - (large ? 14 : 9)}" y="${padT + fy * 0.55}" text-anchor="middle" class="svg-basefret" font-size="${large ? 14 : 10}">${baseFret}ª</text>`;
@@ -356,6 +399,120 @@ window.ChordsEngine = (() => {
         { col: 6, rh: '× LEVE', t: 'slap',   n: [[1,'×','slap'],[2,'×','slap'],[3,'×','slap']] },
         { col: 7, rh: 'a',      t: 'treble', n: [[1,'1']] }
       ]
+    },
+
+    // ==================== POESIA ACÚSTICA #9 (CAPO 2ª CASA) ====================
+    pa9_intro_Fsm7: {
+      title: 'Intro/Outro — F#m7 (Capo 2ª)',
+      tip: 'Casas relativas ao Capo 2ª: suba 6ª → 4ª → 3ª → 2ª (tudo na casa 2), tapa seco (×) e puxada cheia!',
+      events: [
+        { col: 0, rh: 'P',      t: 'bass',   n: [[5,'2','bass']] },
+        { col: 1, rh: 'i',      t: 'treble', n: [[3,'2']] },
+        { col: 2, rh: 'm',      t: 'treble', n: [[2,'2']] },
+        { col: 3, rh: 'a',      t: 'treble', n: [[1,'2']] },
+        { col: 4, rh: '× TAPA', t: 'slap',   n: [[1,'×','slap'],[2,'×','slap'],[3,'×','slap']] },
+        { col: 5, rh: 'P+ima',  t: 'bass',   n: [[5,'2','bass'],[3,'2'],[2,'2'],[1,'2']] },
+        { col: 6, rh: 'm',      t: 'treble', n: [[2,'2']] },
+        { col: 7, rh: '—',      t: 'rest',   n: [] }
+      ]
+    },
+    pa9_intro_A: {
+      title: 'Intro/Outro — A com 0h2 (Asus2 → A)',
+      tip: 'Dedilhe 5ª-4ª-3ª e faça o hammer-on 0h2 na 2ª corda (B) antes do tapa (×)!',
+      events: [
+        { col: 0, rh: 'P',      t: 'bass',   n: [[4,'0','bass']] },
+        { col: 1, rh: 'i',      t: 'treble', n: [[3,'2']] },
+        { col: 2, rh: 'm',      t: 'treble', n: [[2,'2']] },
+        { col: 3, rh: '0h2',    t: 'riff',   n: [[1,'0h2','riff']] },
+        { col: 4, rh: '× TAPA', t: 'slap',   n: [[1,'×','slap'],[2,'×','slap'],[3,'×','slap']] },
+        { col: 5, rh: 'P+ima',  t: 'bass',   n: [[4,'0','bass'],[3,'2'],[2,'2'],[1,'2']] },
+        { col: 6, rh: 'a',      t: 'treble', n: [[0,'0']] },
+        { col: 7, rh: '—',      t: 'rest',   n: [] }
+      ]
+    },
+    pa9_intro_D: {
+      title: 'Intro/Outro — D com 0h2 (Dsus2 → D)',
+      tip: 'Dedilhe 4ª-3ª-2ª e faça o hammer-on 0h2 na 1ª corda (e) igual ao arpejo da Bia!',
+      events: [
+        { col: 0, rh: 'P',      t: 'bass',   n: [[3,'0','bass']] },
+        { col: 1, rh: 'i',      t: 'treble', n: [[2,'2']] },
+        { col: 2, rh: 'm',      t: 'treble', n: [[1,'3']] },
+        { col: 3, rh: '0h2',    t: 'riff',   n: [[0,'0h2','riff']] },
+        { col: 4, rh: '× TAPA', t: 'slap',   n: [[1,'×','slap'],[2,'×','slap'],[3,'×','slap']] },
+        { col: 5, rh: 'P+ima',  t: 'bass',   n: [[3,'0','bass'],[2,'2'],[1,'3'],[0,'2']] },
+        { col: 6, rh: 'm',      t: 'treble', n: [[1,'3']] },
+        { col: 7, rh: '—',      t: 'rest',   n: [] }
+      ]
+    },
+    pa9_intro_Cs7: {
+      title: 'Intro/Outro — C#7 (Rasqueado Suave)',
+      tip: 'Polegar na 5ª corda (casa 4) + rasqueado suave deixando soar para entrar no verso!',
+      events: [
+        { col: 0, rh: 'P',       t: 'bass',   n: [[4,'4','bass']] },
+        { col: 1, rh: '↓ SUAVE', t: 'riff',   n: [[4,'4','bass'],[3,'3'],[2,'4'],[1,'2']] },
+        { col: 2, rh: '—',       t: 'rest',   n: [] },
+        { col: 3, rh: 'soar',    t: 'rest',   n: [] },
+        { col: 4, rh: '—',       t: 'rest',   n: [] },
+        { col: 5, rh: '—',       t: 'rest',   n: [] },
+        { col: 6, rh: 'a',       t: 'treble', n: [[1,'2']] },
+        { col: 7, rh: '→ F#m7',  t: 'riff',   n: [] }
+      ]
+    },
+    pa9_groove: {
+      title: 'Levada Base — Puxada + Tapa (×) [Ex.: F#m7]',
+      tip: 'Repita nos 4 acordes mudando o baixo: F#m7 (6ª casa 2), A (5ª solta), D (4ª solta), C#7 (5ª casa 4).',
+      events: [
+        { col: 0, rh: 'P+ima',  t: 'bass',   n: [[5,'2','bass'],[3,'2'],[2,'2'],[1,'2']] },
+        { col: 1, rh: '—',      t: 'rest',   n: [] },
+        { col: 2, rh: 'ima',    t: 'treble', n: [[3,'2'],[2,'2'],[1,'2']] },
+        { col: 3, rh: '—',      t: 'rest',   n: [] },
+        { col: 4, rh: '× TAPA', t: 'slap',   n: [[1,'×','slap'],[2,'×','slap'],[3,'×','slap']] },
+        { col: 5, rh: '—',      t: 'rest',   n: [] },
+        { col: 6, rh: 'P+ima',  t: 'bass',   n: [[5,'2','bass'],[3,'2'],[2,'2'],[1,'2']] },
+        { col: 7, rh: 'ima',    t: 'treble', n: [[3,'2'],[2,'2'],[1,'2']] }
+      ]
+    },
+    pa9_strong: {
+      title: 'Levada Forte — Refrões & Clímax (↓ ↑ × ↑)',
+      tip: 'Batida firme nos refrões (Lourena, Cesar MC, Djonga e final do Ret) marcando os tapas (×) nos tempos 2 e 4!',
+      events: [
+        { col: 0, rh: '↓ BAIXO',t: 'strum',  n: [[5,'2','bass'],[3,'2'],[2,'2'],[1,'2']] },
+        { col: 1, rh: '↑ CIMA', t: 'treble', n: [[3,'2'],[2,'2'],[1,'2']] },
+        { col: 2, rh: '× ABAF', t: 'slap',   n: [[1,'×','slap'],[2,'×','slap'],[3,'×','slap']] },
+        { col: 3, rh: '↑ CIMA', t: 'treble', n: [[3,'2'],[2,'2'],[1,'2']] },
+        { col: 4, rh: '↓ BAIXO',t: 'strum',  n: [[5,'2','bass'],[3,'2'],[2,'2'],[1,'2']] },
+        { col: 5, rh: '↑ CIMA', t: 'treble', n: [[3,'2'],[2,'2'],[1,'2']] },
+        { col: 6, rh: '× ABAF', t: 'slap',   n: [[1,'×','slap'],[2,'×','slap'],[3,'×','slap']] },
+        { col: 7, rh: '↑ CIMA', t: 'treble', n: [[3,'2'],[2,'2'],[1,'2']] }
+      ]
+    },
+    pa9_soft: {
+      title: 'Dedilhado Suave — Versos Íntimos [Ex.: F#m7]',
+      tip: 'Puxada leve no tempo 1, dedilhado i-m, tapa suave no 3 e puxada final — ideal para os versos calmos!',
+      events: [
+        { col: 0, rh: 'P+ima',  t: 'bass',   n: [[5,'2','bass'],[3,'2'],[2,'2'],[1,'2']] },
+        { col: 1, rh: '—',      t: 'rest',   n: [] },
+        { col: 2, rh: 'i',      t: 'treble', n: [[3,'2']] },
+        { col: 3, rh: 'm',      t: 'treble', n: [[2,'2']] },
+        { col: 4, rh: '× LEVE', t: 'slap',   n: [[1,'×','slap'],[2,'×','slap'],[3,'×','slap']] },
+        { col: 5, rh: '—',      t: 'rest',   n: [] },
+        { col: 6, rh: 'a',      t: 'treble', n: [[1,'2']] },
+        { col: 7, rh: '—',      t: 'rest',   n: [] }
+      ]
+    },
+    pa9_pause: {
+      title: 'Quebra / Pausa Dramática (Ex.: C#7)',
+      tip: 'Nas viradas de verso (Xamã, Lourena, Cesar MC, Djonga): puxada aberta, deixe soar e respire antes do F#m7!',
+      events: [
+        { col: 0, rh: 'P+ima',  t: 'bass',   n: [[4,'4','bass'],[3,'3'],[2,'4'],[1,'2']] },
+        { col: 1, rh: '—',      t: 'rest',   n: [] },
+        { col: 2, rh: 'deixe',  t: 'rest',   n: [] },
+        { col: 3, rh: 'soar',   t: 'rest',   n: [] },
+        { col: 4, rh: 'PAUSA',  t: 'slap',   n: [[1,'×','slap'],[2,'×','slap'],[3,'×','slap']] },
+        { col: 5, rh: '—',      t: 'rest',   n: [] },
+        { col: 6, rh: '—',      t: 'rest',   n: [] },
+        { col: 7, rh: 'próx ▸', t: 'riff',   n: [] }
+      ]
     }
   };
 
@@ -430,8 +587,8 @@ window.ChordsEngine = (() => {
     return audioCtx;
   }
 
-  // Warm plucked acoustic guitar strum synthesis
-  function playChordAudio(spec) {
+  // Warm plucked acoustic guitar strum synthesis (respects active Capo pitch!)
+  function playChordAudio(spec, capo = 0) {
     try {
       const ctx = getAudioCtx();
       const now = ctx.currentTime + 0.02;
@@ -439,7 +596,7 @@ window.ChordsEngine = (() => {
       for (let s = 0; s < 6; s++) {
         const fret = spec.strings[s];
         if (fret < 0) continue;
-        const midi = OPEN_MIDI[s] + fret;
+        const midi = OPEN_MIDI[s] + fret + (capo || 0);
         const freq = 440 * Math.pow(2, (midi - 69) / 12);
         const start = now + idx * 0.042;
         idx++;
@@ -521,8 +678,20 @@ window.ChordsEngine = (() => {
     }
   }
 
-  function getCapoSuggestion(semitones) {
+  function getCapoSuggestion(semitones, song) {
     const mod = ((semitones % 12) + 12) % 12;
+    if (song && song.capo > 0) {
+      if (semitones === 0) {
+        return `Capo ${song.capo}ª casa • formato ${song.baseKey} (soa em ${song.soundingKey})`;
+      }
+      if (semitones === song.capo) {
+        return `Sem capo • tom real ${song.soundingKey} (ou Capo ${song.capo}ª em ${song.baseKey})`;
+      }
+      const neededCapo = ((song.capo - semitones) % 12 + 12) % 12;
+      if (neededCapo === 0) return `Sem capo • tom transposto`;
+      if (neededCapo <= 7) return `Sem capo • ou Capo ${neededCapo}ª casa tocando em ${song.baseKey}`;
+      return `Transposto (${semitones > 0 ? '+' : ''}${semitones} semitons)`;
+    }
     if (mod === 0) return 'Sem capo (igual ao cover)';
     if (mod === 9) return 'Tom original (João Napoli) • ou Capo 2ª em Em';
     if (mod <= 7) return `Sem capo • ou Capo ${mod}ª casa tocando em Am`;

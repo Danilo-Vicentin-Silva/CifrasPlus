@@ -1,6 +1,6 @@
 {
-  "name": "Poesia Pra Ela — Cifra & Tab",
-  "short_name": "Cifra Violão",
+  "name": "CifrasPlus — Cifra & Tab (Violão)",
+  "short_name": "CifrasPlus",
   "description": "Cifra interativa estilo Cifra Club com letra, tablatura, desenhos de acordes e rolagem automática",
   "start_url": "./index.html",
   "display": "standalone",

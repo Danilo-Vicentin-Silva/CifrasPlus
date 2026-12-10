@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ff6600">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Poesia Pra Ela — Cifra & Tab (Violão)</title>
+  <title>CifrasPlus — Cifra &amp; Tab (Violão)</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
@@ -15,13 +15,16 @@
   <!-- Sticky Cifra Club Header + Controls -->
   <header class="top-header">
     <div class="header-row">
-      <div class="brand-block">
-        <img src="icon.svg" alt="Cifra Violão" class="brand-logo">
+      <button type="button" id="btnSongPicker" class="brand-block" title="Trocar música do repertório" aria-label="Trocar música do repertório">
+        <img src="icon.svg" alt="CifrasPlus" class="brand-logo">
         <div class="song-titles">
-          <h1 class="song-title" id="songTitle">Poesia Pra Ela</h1>
+          <div class="song-title-row">
+            <h1 class="song-title" id="songTitle">Poesia Pra Ela</h1>
+            <span class="song-chevron" aria-hidden="true">▾</span>
+          </div>
           <div class="song-artist" id="songArtist">João Napoli • Cover Bia Marques</div>
         </div>
-      </div>
+      </button>
       <div class="header-actions">
         <button id="btnWake" class="icon-btn" title="Manter tela acesa" aria-label="Manter tela acesa">💡</button>
         <button id="btnPhone" class="icon-btn" title="Abrir no celular" aria-label="Abrir no celular">📱</button>
@@ -30,6 +33,9 @@
     </div>
 
     <div class="toolbar-wrap" role="toolbar" aria-label="Controles da cifra">
+      <!-- Seletor de repertório -->
+      <button id="btnRepertoire" class="tool-pill tool-pill--repertoire">📚 Músicas <span id="songCountBadge" class="count-badge">2</span></button>
+
       <!-- Transposição de tom -->
       <div class="tool-group" aria-label="Transpor tom">
         <button id="btnKeyDown" class="tool-btn" title="Descer meio tom">−½</button>
@@ -58,10 +64,7 @@
     <!-- Info de tom / capo / presets rápidos -->
     <div class="key-meta-bar">
       <div class="capo-text" id="capoInfo"><strong>Sem capo</strong> (igual ao cover da Bia)</div>
-      <div class="key-presets">
-        <button id="btnPresetBia" class="mini-chip active">Bia (Am)</button>
-        <button id="btnPresetOrig" class="mini-chip">Original (F#m)</button>
-      </div>
+      <div class="key-presets" id="keyPresets"></div>
     </div>
 
     <!-- Painel 1: Desenhos dos Acordes (estilo Cifra Club) -->
@@ -79,15 +82,7 @@
         <span class="panel-title">Como Tocar • Tablatura &amp; Levadas</span>
         <span class="panel-hint" id="tabTitleHint">Intro — Am</span>
       </div>
-      <div class="tab-switcher" id="tabSwitcher">
-        <button class="tab-btn active" data-tab="intro_Am">★ Intro Am</button>
-        <button class="tab-btn" data-tab="intro_Em7B">★ Intro Em7/B</button>
-        <button class="tab-btn" data-tab="intro_Dm7">★ Intro Dm7</button>
-        <button class="tab-btn" data-tab="intro_G">★ Intro G (Slide)</button>
-        <button class="tab-btn" data-tab="groove">♪ Puxada + Tapa</button>
-        <button class="tab-btn" data-tab="strum">⚡ Batida Agitada</button>
-        <button class="tab-btn" data-tab="soft">~ Dedilhado Suave</button>
-      </div>
+      <div class="tab-switcher" id="tabSwitcher"></div>
       <div class="tab-scroll-box" id="tabSvgWrap"></div>
       <div class="tab-tip">
         <span id="tabTipText"></span>
@@ -161,6 +156,20 @@
     </div>
   </footer>
 
+  <!-- Bottom Sheet Modal: Repertório / Trocar Música -->
+  <div id="repertoireModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="repertoireTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div id="repertoireTitle" class="modal-chord-name" style="font-size:21px;">🎸 Repertório</div>
+          <div class="modal-chord-sub">Escolha a música para tocar no violão</div>
+        </div>
+        <button id="btnCloseRepertoire" class="modal-close" aria-label="Fechar">✕</button>
+      </div>
+      <div id="songList" class="song-list"></div>
+    </div>
+  </div>
+
   <!-- Bottom Sheet Modal: Detalhes do Acorde + Ouvir -->
   <div id="chordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalChordName">
     <div class="modal-sheet">
@@ -205,6 +214,7 @@
   <audio id="songAudio" preload="metadata" src="audio.mp3"></audio>
 
   <script src="song-data.js"></script>
+  <script src="song-pa9-data.js"></script>
   <script src="chords-engine.js"></script>
   <script src="app.js"></script>
 </body>

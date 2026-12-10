@@ -1,15 +1,16 @@
 (() => {
-  const DATA = window.SONG_DATA;
+  const SONGS = (window.SONGS && window.SONGS.length) ? window.SONGS : [window.SONG_DATA];
+  let DATA = SONGS[0];
   const CE = window.ChordsEngine;
 
   // ==================== STATE ====================
   const state = {
-    transpose: 0,           // semitones from Am (0 = Bia Am, -3 = original F#m)
+    transpose: 0,           // semitones from DATA.baseKey
     fontSize: 16,           // px
     theme: localStorage.getItem('cifra_theme') || 'dark',
     showChords: true,
     showTab: true,
-    activeTabKey: 'intro_Am',
+    activeTabKey: null,
     mode: 'sync',           // 'sync' | 'scroll'
     playbackRate: 1,
     activeLoop: null,       // { id, start, end, speed } | null
@@ -58,7 +59,11 @@
   }
 
   function tr(chord) {
-    return CE.transposeChord(chord, state.transpose);
+    return CE.transposeChord(chord, state.transpose, DATA.baseKeyPc ?? 9);
+  }
+
+  function activeCapo() {
+    return (DATA.capo > 0 && state.transpose === 0) ? DATA.capo : 0;
   }
 
   // ==================== THEME & FONT ====================
@@ -72,10 +77,29 @@
     document.documentElement.style.setProperty('--lyric-size', `${state.fontSize}px`);
   }
 
-  // ==================== RENDER CHORDS CAROUSEL ====================
+  // ==================== RENDER CHORDS CAROUSEL & KEY PRESETS ====================
+  function renderKeyPresets() {
+    const wrap = $('keyPresets');
+    wrap.innerHTML = '';
+    const presets = DATA.presets || [];
+    for (const pr of presets) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mini-chip' + (state.transpose === pr.transpose ? ' active' : '');
+      btn.textContent = pr.label;
+      btn.addEventListener('click', () => {
+        state.transpose = pr.transpose;
+        updateTransposedLabelsOnly();
+        showToast(pr.toast || `Tom: ${tr(DATA.baseKey)}`);
+      });
+      wrap.appendChild(btn);
+    }
+  }
+
   function renderChordsStrip() {
     const curSeg = DATA.segments[state.activeSegIdx] || DATA.segments[0];
     const curBase = curSeg.chord;
+    const capo = activeCapo();
     chordsStrip.innerHTML = '';
 
     for (const baseCh of DATA.baseChords) {
@@ -84,16 +108,15 @@
       const card = document.createElement('button');
       card.className = 'chord-card' + (baseCh === curBase ? ' is-current' : '');
       card.dataset.base = baseCh;
-      card.innerHTML = `<div class="chord-card-name">${shown}</div>${CE.renderChordSVG(spec, { large: false })}`;
+      card.innerHTML = `<div class="chord-card-name">${shown}</div>${CE.renderChordSVG(spec, { large: false, capo })}`;
       card.addEventListener('click', () => openChordModal(shown));
       chordsStrip.appendChild(card);
     }
 
     const curKey = tr(DATA.baseKey);
     keyReadout.textContent = `Tom: ${curKey}`;
-    capoInfo.innerHTML = `<strong>${CE.getCapoSuggestion(state.transpose)}</strong>`;
-    $('btnPresetBia').classList.toggle('active', state.transpose === 0);
-    $('btnPresetOrig').classList.toggle('active', state.transpose === -3);
+    capoInfo.innerHTML = `<strong>${CE.getCapoSuggestion(state.transpose, DATA)}</strong>`;
+    renderKeyPresets();
   }
 
   function highlightChordCard(baseChord) {
@@ -103,6 +126,20 @@
   }
 
   // ==================== RENDER INTERACTIVE TAB ====================
+  function renderTabSwitcher() {
+    const wrap = $('tabSwitcher');
+    wrap.innerHTML = '';
+    const opts = DATA.tabOptions || [];
+    for (const opt of opts) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-btn' + (opt.key === state.activeTabKey ? ' active' : '');
+      btn.dataset.tab = opt.key;
+      btn.textContent = opt.label;
+      wrap.appendChild(btn);
+    }
+  }
+
   function renderActiveTab(key, autoFromPlay = false) {
     if (key === state.activeTabKey && autoFromPlay) return;
     state.activeTabKey = key;
@@ -117,6 +154,14 @@
   }
 
   function tabKeyForSegment(seg) {
+    if (DATA.id === 'poesia-acustica-9') {
+      if (seg.style === 'intro') return `pa9_intro_${seg.chord.replace('#', 's')}`;
+      if (seg.style === 'strong') return 'pa9_strong';
+      if (seg.style === 'soft') return 'pa9_soft';
+      if (seg.style === 'pause') return 'pa9_pause';
+      if (seg.style === 'final') return 'pa9_intro_Fsm7';
+      return 'pa9_groove';
+    }
     if (seg.style === 'intro') return `intro_${seg.chord.replace('/', '')}`;
     if (seg.style === 'strum') return 'strum';
     if (seg.style === 'soft' || seg.style === 'outro') return 'soft';
@@ -469,16 +514,115 @@
   // ==================== CHORD MODAL ====================
   function openChordModal(chordName) {
     const spec = CE.getChordSpec(chordName);
+    const capo = activeCapo();
     state.modalChordSpec = spec;
     $('modalChordName').textContent = spec.name;
-    $('modalChordSub').textContent = spec.sub || '';
-    $('modalChordSvg').innerHTML = CE.renderChordSVG(spec, { large: true });
+    $('modalChordSub').textContent = capo > 0 ? `${spec.sub || ''} • Capo ${capo}ª casa` : (spec.sub || '');
+    $('modalChordSvg').innerHTML = CE.renderChordSVG(spec, { large: true, capo });
     $('modalChordTip').textContent = spec.tip || 'Toque as cordas marcadas sem abafar as cordas soltas (○).';
     $('chordModal').classList.remove('hidden');
   }
 
   function closeChordModal() {
     $('chordModal').classList.add('hidden');
+  }
+
+  // ==================== REPERTOIRE MODAL & SONG SWITCHING ====================
+  function renderSongList() {
+    const wrap = $('songList');
+    wrap.innerHTML = '';
+    for (const s of SONGS) {
+      const isCur = s.id === DATA.id;
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'song-item' + (isCur ? ' active' : '');
+      item.dataset.songId = s.id;
+      const capoClass = s.capo > 0 ? 'song-meta-pill song-meta-pill--capo' : 'song-meta-pill';
+      item.innerHTML = `
+        <div class="song-item-top">
+          <div>
+            <div class="song-item-title">${s.title}</div>
+            <div class="song-item-artist">${s.artist}</div>
+          </div>
+          ${isCur ? '<span class="song-item-status">▶ Tocando</span>' : `<span class="song-item-dur">${fmtTime(s.duration)}</span>`}
+        </div>
+        <div class="song-item-meta">
+          <span class="${capoClass}">${s.badge || (s.capo > 0 ? `Capo ${s.capo}ª • ${s.baseKey}` : `Sem capo • ${s.baseKey}`)}</span>
+          <span class="song-meta-pill song-meta-pill--chords">${s.baseChords.join(' → ')}</span>
+          <span class="song-meta-pill">${s.bpm} BPM</span>
+          ${isCur ? `<span class="song-meta-pill">${fmtTime(s.duration)}</span>` : ''}
+        </div>
+      `;
+      item.addEventListener('click', () => {
+        closeRepertoireModal();
+        if (s.id !== DATA.id) loadSong(s.id, true);
+      });
+      wrap.appendChild(item);
+    }
+  }
+
+  function openRepertoireModal() {
+    renderSongList();
+    $('repertoireModal').classList.remove('hidden');
+  }
+
+  function closeRepertoireModal() {
+    $('repertoireModal').classList.add('hidden');
+  }
+
+  function loadSong(songId, fromUser = false) {
+    const target = SONGS.find(s => s.id === songId) || SONGS[0];
+
+    // Stop active playback, loops, auto-scroll, and metronome cleanly
+    if (!audio.paused) audio.pause();
+    state.scrolling = false;
+    state.activeLoop = null;
+    if (state.metroOn) {
+      CE.stopMetronome();
+      state.metroOn = false;
+      $('btnMetro').classList.remove('active');
+    }
+
+    DATA = target;
+    state.transpose = 0;
+    state.activeSegIdx = 0;
+    state.activeTabKey = null;
+    setPlaybackRate(1);
+
+    // Header & page title
+    $('songTitle').textContent = DATA.shortTitle || DATA.title;
+    $('songArtist').textContent = DATA.artist;
+    document.title = `${DATA.shortTitle || DATA.title} — CifrasPlus`;
+    $('btnMetro').textContent = `⏱ ${DATA.bpm} BPM`;
+    const badge = $('songCountBadge');
+    if (badge) badge.textContent = String(SONGS.length);
+
+    // Audio source & seek bar
+    audio.src = DATA.audioSrc;
+    audio.currentTime = 0;
+    audio.load();
+    curTimeLbl.textContent = '0:00';
+    durTimeLbl.textContent = fmtTime(DATA.duration);
+    audioSeek.max = DATA.duration;
+    audioSeek.value = 0;
+
+    // Render all panels for the selected song
+    renderChordsStrip();
+    renderTabSwitcher();
+    renderActiveTab(DATA.defaultTab || (DATA.tabOptions && DATA.tabOptions[0]?.key) || 'groove', false);
+    renderPracticeLoops();
+    renderCifraSheet();
+    updateLiveHud(0, 0);
+    updatePlayButton();
+
+    try {
+      localStorage.setItem('cifra_song_id', DATA.id);
+    } catch {}
+
+    if (fromUser) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      showToast(`🎸 ${DATA.shortTitle || DATA.title}`);
+    }
   }
 
   // ==================== PHONE MODAL ====================
@@ -516,6 +660,11 @@
     }
   });
 
+  $('btnSongPicker').addEventListener('click', openRepertoireModal);
+  $('btnRepertoire').addEventListener('click', openRepertoireModal);
+  $('btnCloseRepertoire').addEventListener('click', closeRepertoireModal);
+  $('repertoireModal').addEventListener('click', e => { if (e.target === $('repertoireModal')) closeRepertoireModal(); });
+
   $('btnKeyDown').addEventListener('click', () => {
     state.transpose = state.transpose <= -6 ? 5 : state.transpose - 1;
     updateTransposedLabelsOnly();
@@ -525,16 +674,6 @@
     state.transpose = state.transpose >= 6 ? -5 : state.transpose + 1;
     updateTransposedLabelsOnly();
     showToast(`Tom alterado para ${tr(DATA.baseKey)}`);
-  });
-  $('btnPresetBia').addEventListener('click', () => {
-    state.transpose = 0;
-    updateTransposedLabelsOnly();
-    showToast('Tom do cover da Bia: Am (sem capo)');
-  });
-  $('btnPresetOrig').addEventListener('click', () => {
-    state.transpose = -3;
-    updateTransposedLabelsOnly();
-    showToast('Tom original João Napoli: F#m');
   });
 
   $('btnFontDown').addEventListener('click', () => {
@@ -626,7 +765,7 @@
   $('btnCloseChordModal').addEventListener('click', closeChordModal);
   $('chordModal').addEventListener('click', e => { if (e.target === $('chordModal')) closeChordModal(); });
   $('btnListenChord').addEventListener('click', () => {
-    if (state.modalChordSpec) CE.playChordAudio(state.modalChordSpec);
+    if (state.modalChordSpec) CE.playChordAudio(state.modalChordSpec, activeCapo());
   });
 
   // Keyboard shortcuts for desktop testing (Space = Play/Pause)
@@ -640,12 +779,11 @@
   // ==================== INIT ====================
   applyTheme();
   applyFontSize();
-  durTimeLbl.textContent = fmtTime(DATA.duration);
-  audioSeek.max = DATA.duration;
-  renderChordsStrip();
-  renderActiveTab('intro_Am', false);
-  renderPracticeLoops();
-  renderCifraSheet();
-  updateLiveHud(0, 0);
+  const urlSong = new URLSearchParams(window.location.search).get('song');
+  const savedSong = localStorage.getItem('cifra_song_id');
+  const initialId = (urlSong && SONGS.some(s => s.id === urlSong))
+    ? urlSong
+    : (savedSong && SONGS.some(s => s.id === savedSong) ? savedSong : SONGS[0].id);
+  loadSong(initialId, false);
   requestAnimationFrame(tick);
 })();

@@ -91,7 +91,7 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, '0.0.0.0', () => {
   const ip = getLanIP();
   console.log('\n======================================================');
-  console.log('  🎸 Cifra Club App — Poesia Pra Ela (Bia Marques)');
+  console.log('  🎸 CifrasPlus — Repertório de Violão (Bia Marques)');
   console.log('======================================================');
   console.log(`  No PC:      http://localhost:${PORT}`);
   console.log(`  No Celular: http://${ip}:${PORT}  (mesmo Wi-Fi)`);

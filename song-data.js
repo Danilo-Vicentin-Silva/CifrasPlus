@@ -1,10 +1,16 @@
 // Dados gerados automaticamente a partir da análise de áudio e vídeo do cover
 window.SONG_DATA = {
+  "id": "poesia-pra-ela",
+  "audioSrc": "audio.mp3",
   "title": "Poesia Pra Ela",
-  "artist": "João Napoli",
+  "shortTitle": "Poesia Pra Ela",
+  "artist": "João Napoli • Cover Bia Marques",
   "version": "Cover Bia Marques (Violão)",
+  "badge": "Sem capo • Am",
   "baseKey": "Am",
+  "baseKeyPc": 9,
   "originalKey": "F#m",
+  "capo": 0,
   "bpm": 96,
   "duration": 316.72,
   "baseChords": [
@@ -13,6 +19,20 @@ window.SONG_DATA = {
     "Dm7",
     "G"
   ],
+  "presets": [
+    { "label": "Bia (Am)", "transpose": 0, "toast": "Tom do cover da Bia: Am (sem capo)" },
+    { "label": "Original (F#m)", "transpose": -3, "toast": "Tom original João Napoli: F#m" }
+  ],
+  "tabOptions": [
+    { "key": "intro_Am",   "label": "★ Intro Am" },
+    { "key": "intro_Em7B", "label": "★ Intro Em7/B" },
+    { "key": "intro_Dm7",  "label": "★ Intro Dm7" },
+    { "key": "intro_G",    "label": "★ Intro G (Slide)" },
+    { "key": "groove",     "label": "♪ Puxada + Tapa" },
+    { "key": "strum",      "label": "⚡ Batida Agitada" },
+    { "key": "soft",       "label": "~ Dedilhado Suave" }
+  ],
+  "defaultTab": "intro_Am",
   "practiceLoops": [
     {
       "id": "intro",
@@ -3348,3 +3368,5 @@ window.SONG_DATA = {
     }
   ]
 };
+window.SONGS = window.SONGS || [];
+window.SONGS.push(window.SONG_DATA);
